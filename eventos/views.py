@@ -1,14 +1,18 @@
 from django.shortcuts import render
+from django.utils import timezone
 
-# Create your views here.
-from django.http import HttpResponse
+from .models import Evento
+
 
 def inicio(request):
+    proximos = (
+        Evento.objects.filter(publicado=True, fecha_inicio__gte=timezone.now())
+        .select_related("categoria")[:6]
+    )
     contexto = {
-        "titulo": "Jueves 26 de noviembre",
+        "titulo": "Próximos eventos",
         "subtitulo": "Lo que pasa en tu ciudad, en un solo lugar.",
-        "eventos": "PostgreSQL",
-        "nombre": "B. Adolfo Chila Quispe",
+        "eventos": proximos,
     }
     return render(request, "eventos/inicio.html", contexto)
 

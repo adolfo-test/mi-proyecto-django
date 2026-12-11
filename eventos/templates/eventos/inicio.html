@@ -4,37 +4,26 @@
 
 {% block contenido %}
   <section class="portada p-5 mb-4">
-    <p class="lead mb-4"><a href="">{{ nombre }}</a></p>
     <h1 class="display-5 fw-bold">{{ titulo }}</h1>
     <p class="lead mb-4">{{ subtitulo }}</p>
     <a class="btn btn-agenda btn-lg" href="{% url 'eventos:acerca' %}">Conoce la agenda</a>
-    <p class="lead mb-4">{{ eventos }}</p>
   </section>
 
+  <h2 class="h4 mb-3">Agenda</h2>
   <div class="row g-4">
-    <div class="col-md-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h2 class="h5 card-title">Descubre</h2>
-          <p class="card-text">Conciertos, ferias y talleres cerca de ti.</p>
+    {% for evento in eventos %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <span class="badge text-bg-success mb-2">{{ evento.categoria }}</span>
+            <h3 class="h5 card-title">{{ evento.titulo }}</h3>
+            <p class="card-text text-secondary small mb-1">{{ evento.fecha_inicio|date:"l j \d\e F, H:i" }}</p>
+            <p class="card-text small">{{ evento.lugar }} · Cupo: {{ evento.cupo }}</p>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h2 class="h5 card-title">Inscríbete</h2>
-          <p class="card-text">Reserva tu lugar mientras haya cupo.</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h2 class="h5 card-title">Organiza</h2>
-          <p class="card-text">Publica tu propio evento para la comunidad.</p>
-        </div>
-      </div>
-    </div>
+    {% empty %}
+      <p class="text-secondary">Todavía no hay eventos próximos.</p>
+    {% endfor %}
   </div>
 {% endblock %}
