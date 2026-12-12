@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block titulo %}Inicio{% endblock %}
+{% block titulo %}{{ titulo }}{% endblock %}
 
 {% block contenido %}
   <section class="portada p-5 mb-4">
@@ -15,10 +15,15 @@
       <div class="col-md-6 col-lg-4">
         <div class="card h-100">
           <div class="card-body">
-            <span class="badge text-bg-success mb-2">{{ evento.categoria }}</span>
-            <h3 class="h5 card-title">{{ evento.titulo }}</h3>
-            <p class="card-text text-secondary small mb-1">{{ evento.fecha_inicio|date:"l j \d\e F, H:i" }}</p>
-            <p class="card-text small">{{ evento.lugar }} · Cupo: {{ evento.cupo }}</p>
+            <a class="badge text-bg-success text-decoration-none mb-2" href="{% url 'eventos:categoria' evento.categoria.pk %}">{{ evento.categoria }}</a>
+            <h3 class="h5 card-title">
+              <a class="link-body-emphasis text-decoration-none" href="{% url 'eventos:detalle' evento.pk %}">{{ evento.titulo }}</a>
+            </h3>
+            <p class="card-text text-secondary small mb-1">{{ evento.fecha_inicio|date:"l j \d\e F, H:i" }} · {{ evento.lugar }}</p>
+            <p class="card-text small">{{ evento.descripcion|truncatewords:15 }}</p>
+          </div>
+          <div class="card-footer bg-transparent border-0 pb-3">
+            <a class="btn btn-sm btn-agenda" href="{% url 'eventos:detalle' evento.pk %}">Ver detalle</a>
           </div>
         </div>
       </div>
