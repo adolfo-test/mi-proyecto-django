@@ -1,10 +1,29 @@
-# Archivos de Python 
-*.pyc __pycache__/ 
-# Base de datos local 
-db.sqlite3 
-# Entorno virtual 
-env/ 
-# Variables de entorno 
-.env 
-# Archivos estáticos y medios generados /staticfiles/ /media/ 
-#Configuraciones de IDE .vscode/ .idea/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Entornos virtuales
+entorno/
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+*.log
+media/
+staticfiles/
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.key
+
+# Editor y sistema operativo
+.vscode/
+Thumbs.db
+.DS_Store
